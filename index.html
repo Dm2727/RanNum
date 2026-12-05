@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RanNum 2.2</title>
+    <title>RanNum 2.2.1</title>
 
     <style>
     body{
@@ -201,7 +201,8 @@ button{
 
 <body>
 
-    <h1>RanNum 2.2</h1>
+    <h1>RanNum</h1>
+    <h2>Ver. 2.2.1</h2>
 
     <div id="rngpProject">
 
@@ -282,7 +283,7 @@ button{
 
             <label>
                 <input type="checkbox" id="useSymbols" checked>
-                Symbols (!@#$%^&*()_+-=[]{}|;:,.<>?/\\~`£€¥¢§¶©®™°±÷×)
+                Symbols (!@#$%^&*())
             </label>
             
             <label>
@@ -298,6 +299,11 @@ button{
             <label>
                 <input type="checkbox" id="useAccentedLower" checked>
                 Accented Lowercase Letters (àáâãäåæçèéêëìíîïðñòóôõöøùúûüýÿ)
+            </label>
+
+            <label>
+                <input type="checkbox" id="useExtraSymbols" checked>
+                Extra Symbols (_+-=[]{}|;:,.<>?/\\~`£€¥¢§¶©®™°±÷×)
             </label>
             
 
@@ -530,6 +536,9 @@ function rebalanceOdds(event) {
         "0123456789";
 
     const symbols =
+        "!@#$%^&*()";
+
+    const extrasymbols =
         "!@#$%^&*()_+-=[]{}|;:,.<>?/\\~`£€¥¢§¶©®™°±÷×";
 
     let chars = "";
@@ -551,6 +560,9 @@ function rebalanceOdds(event) {
 
     if (document.getElementById("useSymbols").checked)
         chars += symbols;
+
+    if (document.getElementById("useExtraSymbols").checked)
+        chars += extrasymbols;
 
     if (chars.length === 0) {
         result.textContent =
